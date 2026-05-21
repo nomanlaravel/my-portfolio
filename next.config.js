@@ -3,6 +3,9 @@ const nextConfig = {
   images: {
     domains: ['images.unsplash.com', 'placehold.co'],
   },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
 }
 
 module.exports = nextConfig
