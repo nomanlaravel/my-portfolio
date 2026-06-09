@@ -1,67 +1,73 @@
 'use client'
 
-import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { SectionHeading, GlassCard } from '@/components/ui'
+import { useRef } from 'react'
+import { SectionHeading } from '@/components/ui'
 
 const skillCategories = [
   {
-    title: 'Backend Development',
-    icon: '⚙️',
+    title: 'Backend',
+    color: 'from-brand-600 to-brand-400',
     skills: [
-      { name: 'PHP', level: 95, color: 'from-blue-500 to-blue-400' },
-      { name: 'Laravel', level: 92, color: 'from-red-500 to-orange-400' },
-      { name: 'REST API Design', level: 90, color: 'from-brand-500 to-brand-400' },
-      { name: 'MySQL / PostgreSQL', level: 88, color: 'from-orange-500 to-yellow-400' },
-      { name: 'Redis / Caching', level: 80, color: 'from-red-400 to-pink-400' },
+      { name: 'PHP', level: 90 },
+      { name: 'Laravel', level: 92 },
+      { name: 'MySQL', level: 85 },
+      { name: 'REST APIs', level: 90 },
     ],
   },
   {
     title: 'Frontend',
-    icon: '🎨',
+    color: 'from-accent-600 to-accent-400',
     skills: [
-      { name: 'Vue.js', level: 82, color: 'from-green-500 to-emerald-400' },
-      { name: 'React / Next.js', level: 75, color: 'from-cyan-500 to-blue-400' },
-      { name: 'Tailwind CSS', level: 88, color: 'from-cyan-400 to-brand-400' },
-      { name: 'Alpine.js', level: 78, color: 'from-teal-500 to-green-400' },
-      { name: 'Livewire', level: 85, color: 'from-brand-500 to-accent-400' },
+      { name: 'HTML & CSS', level: 90 },
+      { name: 'JavaScript', level: 78 },
+      { name: 'Vue.js', level: 70 },
+      { name: 'Bootstrap', level: 88 },
     ],
   },
   {
-    title: 'DevOps & Tools',
-    icon: '🛠️',
+    title: 'Tools & Others',
+    color: 'from-emerald-600 to-emerald-400',
     skills: [
-      { name: 'Git / GitHub', level: 92, color: 'from-slate-500 to-slate-400' },
-      { name: 'Docker', level: 75, color: 'from-blue-500 to-cyan-400' },
-      { name: 'Linux / SSH', level: 80, color: 'from-yellow-500 to-orange-400' },
-      { name: 'CI/CD Pipelines', level: 72, color: 'from-accent-500 to-purple-400' },
-      { name: 'AWS / VPS Hosting', level: 70, color: 'from-orange-500 to-amber-400' },
+      { name: 'Git & GitHub', level: 82 },
+      { name: 'jQuery / AJAX', level: 80 },
+      { name: 'API Integration', level: 85 },
+      { name: 'ERP / POS Systems', level: 88 },
     ],
   },
 ]
 
 const toolBadges = [
-  'Postman', 'Insomnia', 'Telescope', 'Horizon', 'PHPUnit',
-  'Pest', 'Filament', 'Inertia.js', 'Sanctum', 'Passport',
-  'Elasticsearch', 'S3', 'Pusher', 'Forge', 'Envoyer',
+  { name: 'HTML5', emoji: '🌐' },
+  { name: 'CSS3', emoji: '🎨' },
+  { name: 'JavaScript', emoji: '⚡' },
+  { name: 'Vue.js', emoji: '💚' },
+  { name: 'jQuery', emoji: '🔧' },
+  { name: 'AJAX', emoji: '🔄' },
+  { name: 'Bootstrap', emoji: '📱' },
+  { name: 'PHP', emoji: '🐘' },
+  { name: 'Laravel', emoji: '🔴' },
+  { name: 'MySQL', emoji: '🗄️' },
+  { name: 'Git', emoji: '🌿' },
+  { name: 'REST APIs', emoji: '🚀' },
 ]
 
-function ProgressBar({ skill, delay }: { skill: { name: string; level: number; color: string }; delay: number }) {
+function SkillBar({ name, level, color, index }: { name: string; level: number; color: string; index: number }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true })
 
   return (
-    <div ref={ref} className="mb-4 last:mb-0">
+    <div ref={ref}>
       <div className="flex justify-between items-center mb-1.5">
-        <span className="text-slate-300 text-sm font-medium">{skill.name}</span>
-        <span className="text-brand-400 text-xs font-mono">{skill.level}%</span>
+        <span className="text-sm font-medium text-slate-300">{name}</span>
+        <span className="text-xs text-slate-500">{level}%</span>
       </div>
-      <div className="h-2 bg-surface-600 rounded-full overflow-hidden">
+      <div className="h-2 bg-surface-600/60 rounded-full overflow-hidden">
         <motion.div
           initial={{ width: 0 }}
-          animate={inView ? { width: `${skill.level}%` } : {}}
-          transition={{ duration: 1.2, delay, ease: 'easeOut' }}
-          className={`h-full rounded-full bg-gradient-to-r ${skill.color}`}
+          animate={inView ? { width: `${level}%` } : { width: 0 }}
+          transition={{ duration: 1, delay: index * 0.1, ease: [0.4, 0, 0.2, 1] }}
+          className={`h-full rounded-full bg-gradient-to-r ${color}`}
         />
       </div>
     </div>
@@ -70,61 +76,70 @@ function ProgressBar({ skill, delay }: { skill: { name: string; level: number; c
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-padding">
-      <div className="max-w-7xl mx-auto">
+    <section id="skills" className="section-padding relative">
+      <div className="container-custom">
         <SectionHeading
-          label="// expertise"
-          title="Skills & Technologies"
-          subtitle="Technologies I've mastered over 5 years of building production-grade applications."
+          eyebrow="Skills & Expertise"
+          title="Technical"
+          highlight="Proficiency"
+          subtitle="A full-stack skillset focused on PHP/Laravel backend development with modern frontend capabilities."
         />
 
-        {/* Skill cards */}
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
-          {skillCategories.map((category, ci) => (
+        {/* Skill bars */}
+        <div className="grid md:grid-cols-3 gap-6 mb-16">
+          {skillCategories.map((cat, ci) => (
             <motion.div
-              key={category.title}
-              initial={{ opacity: 0, y: 30 }}
+              key={cat.title}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: ci * 0.15 }}
+              transition={{ duration: 0.5, delay: ci * 0.1 }}
+              className="glass rounded-2xl p-6"
             >
-              <GlassCard className="h-full">
-                <div className="flex items-center gap-3 mb-6">
-                  <span className="text-2xl">{category.icon}</span>
-                  <h3 className="font-display font-bold text-white">{category.title}</h3>
-                </div>
-                {category.skills.map((skill, si) => (
-                  <ProgressBar key={skill.name} skill={skill} delay={ci * 0.1 + si * 0.1} />
+              <div className="flex items-center gap-2 mb-6">
+                <div className={`w-2 h-6 rounded-full bg-gradient-to-b ${cat.color}`} />
+                <h3 className="font-semibold text-white">{cat.title}</h3>
+              </div>
+              <div className="space-y-4">
+                {cat.skills.map((skill, si) => (
+                  <SkillBar
+                    key={skill.name}
+                    name={skill.name}
+                    level={skill.level}
+                    color={cat.color}
+                    index={si}
+                  />
                 ))}
-              </GlassCard>
+              </div>
             </motion.div>
           ))}
         </div>
 
         {/* Tool badges */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="glass rounded-2xl p-8 border border-white/5"
+          className="glass rounded-2xl p-8"
         >
-          <p className="text-slate-500 text-xs font-mono uppercase tracking-widest mb-5 text-center">
-            Tools & Libraries I use regularly
+          <p className="text-center text-xs font-semibold tracking-[0.2em] uppercase text-slate-500 mb-6">
+            Technologies I Work With
           </p>
-          <div className="flex flex-wrap gap-2.5 justify-center">
+          <div className="flex flex-wrap justify-center gap-3">
             {toolBadges.map((tool, i) => (
-              <motion.span
-                key={tool}
+              <motion.div
+                key={tool.name}
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.04 }}
-                whileHover={{ scale: 1.1, y: -2 }}
-                className="px-4 py-2 rounded-lg glass-light border border-white/8 text-slate-400 text-xs font-mono hover:text-brand-400 hover:border-brand-500/30 transition-all cursor-default"
+                transition={{ duration: 0.3, delay: i * 0.04 }}
+                whileHover={{ scale: 1.08, y: -2 }}
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl glass-light border border-white/5 hover:border-brand-800/50 hover:bg-brand-900/20 transition-all cursor-default"
               >
-                {tool}
-              </motion.span>
+                <span className="text-base">{tool.emoji}</span>
+                <span className="text-sm font-medium text-slate-300">{tool.name}</span>
+              </motion.div>
             ))}
           </div>
         </motion.div>

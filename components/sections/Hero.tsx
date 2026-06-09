@@ -1,141 +1,282 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Github, Linkedin, Mail, MessageCircle, ArrowDown } from 'lucide-react'
-import { GradientButton } from '../ui'
+import { Github, Linkedin, Mail, Download, ArrowRight, Code2, Database, Zap } from 'lucide-react'
+import { GradientButton } from '@/components/ui'
 
 const roles = [
   'Laravel Developer',
-  'Full-Stack Engineer',
-  'API Architect',
-  'PHP Expert',
-  'Backend Specialist',
+  'PHP Engineer',
+  'REST API Specialist',
+  'ERP & POS Builder',
+  'Full-Stack Developer',
 ]
 
 const stats = [
-  { value: '3+', label: 'Years Experience' },
-  { value: '20+', label: 'Projects Delivered' },
-  { value: '15+', label: 'Happy Clients' },
+  { value: '1+', label: 'Years Experience' },
+  { value: '10+', label: 'Projects Delivered' },
+  { value: '5+', label: 'APIs Built' },
+  { value: '100%', label: 'Client Satisfaction' },
 ]
+
+const codeSnippet = `<?php
+
+namespace App\\Http\\Controllers\\Api;
+
+class AuthController extends Controller
+{
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email'    => 'required|email',
+            'password' => 'required|string',
+        ]);
+
+        if (!Auth::attempt($credentials)) {
+            return response()->json([
+                'message' => 'Invalid credentials',
+            ], 401);
+        }
+
+        $token = $request->user()
+            ->createToken('api-token')
+            ->plainTextToken;
+
+        return response()->json([
+            'token' => $token,
+            'user'  => $request->user(),
+        ]);
+    }
+}`
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0)
   const [displayed, setDisplayed] = useState('')
-  const [deleting, setDeleting] = useState(false)
+  const [isDeleting, setIsDeleting] = useState(false)
 
   useEffect(() => {
     const current = roles[roleIndex]
     let timeout: NodeJS.Timeout
 
-    if (!deleting && displayed.length < current.length) {
+    if (!isDeleting && displayed.length < current.length) {
       timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 80)
-    } else if (!deleting && displayed.length === current.length) {
-      timeout = setTimeout(() => setDeleting(true), 2000)
-    } else if (deleting && displayed.length > 0) {
-      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 40)
-    } else if (deleting && displayed.length === 0) {
-      setDeleting(false)
-      setRoleIndex((i) => (i + 1) % roles.length)
+    } else if (!isDeleting && displayed.length === current.length) {
+      timeout = setTimeout(() => setIsDeleting(true), 2000)
+    } else if (isDeleting && displayed.length > 0) {
+      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 45)
+    } else if (isDeleting && displayed.length === 0) {
+      setIsDeleting(false)
+      setRoleIndex((roleIndex + 1) % roles.length)
     }
 
     return () => clearTimeout(timeout)
-  }, [displayed, deleting, roleIndex])
+  }, [displayed, isDeleting, roleIndex])
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-surface-900"
-    >
-      {/* Ambient blobs */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent-500/10 rounded-full blur-3xl" />
-      </div>
-
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-        >
-          {/* Badge */}
-          <span className="inline-block px-4 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-sm font-medium mb-6">
-            👋 Available for freelance work
-          </span>
-
-          {/* Name */}
-          <h1 className="font-display font-bold text-5xl sm:text-6xl lg:text-7xl text-white mb-4 leading-tight">
-            Noman <span className="text-brand-400">Hussain</span>
-          </h1>
-
-          {/* Typing role */}
-          <div className="text-2xl sm:text-3xl text-gray-300 font-mono mb-6 h-10">
-            <span className="text-brand-400">&gt;</span>{' '}
-            {displayed}
-            <span className="animate-pulse text-brand-400">|</span>
-          </div>
-
-          {/* Tagline */}
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto mb-10">
-            Crafting robust, scalable web applications with Laravel & modern PHP.
-            From REST APIs to full-stack SaaS platforms — I build things that work.
-          </p>
-
-          {/* CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
-            <GradientButton href="#projects">View My Work</GradientButton>
-            <a
-              href="https://wa.me/923105203057"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-3 rounded-xl border border-surface-600 text-gray-300 hover:text-brand-400 hover:border-brand-500/40 transition-all"
+    <section id="hero" className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+      <div className="container-custom w-full">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left content */}
+          <div className="order-2 lg:order-1">
+            {/* Status badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-brand-800/60 text-xs text-brand-300 mb-6"
             >
-              <MessageCircle size={18} /> WhatsApp Me
-            </a>
-          </div>
+              <span className="w-2 h-2 rounded-full bg-brand-400 animate-pulse" />
+              Available for new opportunities
+            </motion.div>
 
-          {/* Stats */}
-          <div className="flex flex-wrap justify-center gap-8 mb-14">
-            {stats.map(({ value, label }) => (
-              <div key={label} className="text-center">
-                <div className="text-3xl font-bold font-display text-brand-400">{value}</div>
-                <div className="text-sm text-gray-500 mt-1">{label}</div>
-              </div>
-            ))}
-          </div>
+            {/* Name */}
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-2"
+            >
+              Noman{' '}
+              <span className="gradient-text">Hussain</span>
+            </motion.h1>
 
-          {/* Socials */}
-          <div className="flex items-center justify-center gap-4">
-            {[
-              { icon: Github, href: 'https://github.com/', label: 'GitHub' },
-              { icon: Linkedin, href: 'https://linkedin.com/in/', label: 'LinkedIn' },
-              { icon: Mail, href: 'mailto:nomanhussain.bs@gmail.com', label: 'Email' },
-              { icon: MessageCircle, href: 'https://wa.me/923105203057', label: 'WhatsApp' },
-            ].map(({ icon: Icon, href, label }) => (
+            {/* Typed role */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              className="text-xl sm:text-2xl font-semibold text-slate-300 mb-6 h-8"
+            >
+              <span className="text-brand-400">{displayed}</span>
+              <span className="animate-pulse text-brand-400">|</span>
+            </motion.div>
+
+            {/* Bio */}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="text-slate-400 text-lg leading-relaxed mb-8 max-w-xl"
+            >
+              Building scalable web apps, REST APIs, ERP solutions, and POS systems with
+              <span className="text-brand-400 font-medium"> Laravel & PHP</span>. 
+              Focused on clean, maintainable, business-ready software.
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="flex flex-wrap gap-3 mb-10"
+            >
+              <GradientButton href="#projects" size="lg">
+                View My Work <ArrowRight size={16} />
+              </GradientButton>
+              <GradientButton href="#contact" variant="outline" size="lg">
+                Get In Touch
+              </GradientButton>
+              <GradientButton href="/resume.pdf" variant="ghost" size="lg" target="_blank" rel="noopener">
+                <Download size={16} /> Resume
+              </GradientButton>
+            </motion.div>
+
+            {/* Social icons */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.7 }}
+              className="flex items-center gap-4"
+            >
               <a
-                key={label}
-                href={href}
+                href="https://github.com/nomanlaravel"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={label}
-                className="p-3 rounded-xl bg-surface-700 border border-surface-600 text-gray-400 hover:text-brand-400 hover:border-brand-500/40 transition-all"
+                className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors text-sm"
               >
-                <Icon size={20} />
+                <Github size={18} />
+                <span className="hidden sm:inline">GitHub</span>
               </a>
-            ))}
+              <span className="text-slate-700">·</span>
+              <a
+                href="https://www.linkedin.com/in/noman-hussain-7783362b8/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-slate-400 hover:text-brand-400 transition-colors text-sm"
+              >
+                <Linkedin size={18} />
+                <span className="hidden sm:inline">LinkedIn</span>
+              </a>
+              <span className="text-slate-700">·</span>
+              <a
+                href="mailto:nomanhussain.bs@gmail.com"
+                className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors text-sm"
+              >
+                <Mail size={18} />
+                <span className="hidden sm:inline">Email</span>
+              </a>
+            </motion.div>
           </div>
-        </motion.div>
 
-        {/* Scroll cue */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.8 }}
-        >
-          <ArrowDown size={22} className="text-gray-500" />
-        </motion.div>
+          {/* Right — code card */}
+          <div className="order-1 lg:order-2 flex flex-col gap-5">
+            {/* Avatar + quick stats */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="flex items-center gap-4 glass rounded-2xl p-5"
+            >
+              {/* Avatar */}
+              <div className="relative flex-shrink-0">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-600 to-accent-500 flex items-center justify-center text-white font-bold text-2xl shadow-xl">
+                  NH
+                </div>
+                <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-surface-800" />
+              </div>
+              <div>
+                <p className="font-bold text-white">Noman Hussain</p>
+                <p className="text-sm text-slate-400">Laravel Developer</p>
+                <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  Open to remote / on-site
+                </p>
+              </div>
+            </motion.div>
+
+            {/* Stats row */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="grid grid-cols-4 gap-3"
+            >
+              {stats.map((stat) => (
+                <div key={stat.label} className="glass rounded-xl p-3 text-center">
+                  <p className="text-lg font-bold gradient-text">{stat.value}</p>
+                  <p className="text-[10px] text-slate-500 leading-tight mt-0.5">{stat.label}</p>
+                </div>
+              ))}
+            </motion.div>
+
+            {/* Code snippet card */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+              className="glass rounded-2xl overflow-hidden"
+            >
+              {/* Terminal bar */}
+              <div className="flex items-center gap-2 px-4 py-3 bg-surface-700/60 border-b border-white/5">
+                <div className="flex gap-1.5">
+                  <span className="w-3 h-3 rounded-full bg-red-500/70" />
+                  <span className="w-3 h-3 rounded-full bg-yellow-500/70" />
+                  <span className="w-3 h-3 rounded-full bg-emerald-500/70" />
+                </div>
+                <span className="text-xs text-slate-500 ml-2 font-mono">AuthController.php</span>
+                <div className="ml-auto flex items-center gap-3 text-xs text-slate-600">
+                  <span className="flex items-center gap-1"><Code2 size={11} /> PHP</span>
+                  <span className="flex items-center gap-1"><Database size={11} /> Laravel</span>
+                  <span className="flex items-center gap-1"><Zap size={11} /> API</span>
+                </div>
+              </div>
+              <pre className="code-block p-4 overflow-x-auto text-[11px] leading-5 max-h-52 overflow-y-auto">
+                <code>
+                  {codeSnippet.split('\n').map((line, i) => (
+                    <div key={i} className="flex gap-3">
+                      <span className="select-none text-slate-700 w-5 text-right flex-shrink-0">{i + 1}</span>
+                      <span
+                        className="text-slate-300"
+                        dangerouslySetInnerHTML={{
+                          __html: line
+                            .replace(/(&lt;|<)\?php/g, '<span class="text-accent-400">&lt;?php</span>')
+                            .replace(/\b(namespace|class|public|function|return|if)\b/g, '<span class="text-accent-400">$1</span>')
+                            .replace(/\b(Request|Auth|Controller)\b/g, '<span class="text-brand-300">$1</span>')
+                            .replace(/(&apos;|'[^']*')/g, '<span class="text-emerald-400">$&</span>')
+                            .replace(/(\/\/.*$)/g, '<span class="text-slate-600">$1</span>')
+                            .replace(/(&rarr;|=>)/g, '<span class="text-slate-400">$&</span>')
+                        }}
+                      />
+                    </div>
+                  ))}
+                </code>
+              </pre>
+            </motion.div>
+          </div>
+        </div>
       </div>
+
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+      >
+        <span className="text-xs text-slate-600">Scroll</span>
+        <div className="w-0.5 h-8 bg-gradient-to-b from-brand-600 to-transparent rounded-full animate-pulse" />
+      </motion.div>
     </section>
   )
 }

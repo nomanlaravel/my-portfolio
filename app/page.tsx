@@ -1,3 +1,5 @@
+'use client'
+
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import Hero from '@/components/sections/Hero'
@@ -10,26 +12,23 @@ import Contact from '@/components/sections/Contact'
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-surface-900 dark:bg-surface-900 light:bg-slate-50">
-      {/* Background ambient blobs */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-40 -left-40 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 -right-40 w-80 h-80 bg-accent-500/8 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 left-1/3 w-64 h-64 bg-brand-400/6 rounded-full blur-3xl" />
+    <main className="relative overflow-x-hidden">
+      {/* Global ambient background */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div className="ambient-blob w-[600px] h-[600px] bg-brand-600 top-[-200px] left-[-200px]" />
+        <div className="ambient-blob w-[500px] h-[500px] bg-accent-600 top-[40%] right-[-200px]" />
+        <div className="ambient-blob w-[400px] h-[400px] bg-brand-700 bottom-[-100px] left-[30%]" />
       </div>
 
       <Navbar />
-      
-      <div className="relative z-10">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Services />
-        <Experience />
-        <Contact />
-        <Footer />
-      </div>
+      <Hero />
+      <About />
+      <Skills />
+      <Projects />
+      <Services />
+      <Experience />
+      <Contact />
+      <Footer />
     </main>
   )
 }

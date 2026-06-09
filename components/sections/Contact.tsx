@@ -2,8 +2,8 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, MessageCircle, Phone, Send, CheckCircle } from 'lucide-react'
-import { SectionHeading, GlassCard } from '../ui'
+import { Mail, Github, Linkedin, MessageCircle, Send, CheckCircle2, MapPin, Clock } from 'lucide-react'
+import { SectionHeading, GradientButton, GlassCard } from '@/components/ui'
 
 const contactInfo = [
   {
@@ -12,176 +12,216 @@ const contactInfo = [
     value: 'nomanhussain.bs@gmail.com',
     href: 'mailto:nomanhussain.bs@gmail.com',
     color: 'text-brand-400',
-  },
-  {
-    icon: Phone,
-    label: 'Phone',
-    value: '+92 310 520 3057',
-    href: 'tel:+923105203057',
-    color: 'text-accent-400',
+    bg: 'bg-brand-900/30',
   },
   {
     icon: MessageCircle,
     label: 'WhatsApp',
-    value: '+92 310 520 3057',
-    href: 'https://wa.me/923105203057',
-    color: 'text-green-400',
+    value: 'Chat on WhatsApp',
+    href: 'https://wa.me/923001234567',
+    color: 'text-emerald-400',
+    bg: 'bg-emerald-900/20',
+  },
+  {
+    icon: Linkedin,
+    label: 'LinkedIn',
+    value: 'noman-hussain-7783362b8',
+    href: 'https://www.linkedin.com/in/noman-hussain-7783362b8/',
+    color: 'text-blue-400',
+    bg: 'bg-blue-900/20',
+  },
+  {
+    icon: Github,
+    label: 'GitHub',
+    value: 'github.com/nomanlaravel',
+    href: 'https://github.com/nomanlaravel',
+    color: 'text-slate-300',
+    bg: 'bg-surface-600/40',
   },
 ]
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
-  const [loading, setLoading] = useState(false)
-  const [success, setSuccess] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value })
+    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setLoading(true)
-    // Simulate submission — wire up Resend / Formspree here
-    await new Promise((r) => setTimeout(r, 1500))
-    setLoading(false)
-    setSuccess(true)
+    setStatus('loading')
+    // Simulate submission
+    await new Promise(r => setTimeout(r, 1500))
+    setStatus('success')
     setForm({ name: '', email: '', subject: '', message: '' })
-    setTimeout(() => setSuccess(false), 5000)
+    setTimeout(() => setStatus('idle'), 5000)
   }
 
+  const inputClass = `w-full bg-surface-700/50 border border-white/8 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-600
+    focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-600/50 transition-all duration-200`
+
   return (
-    <section id="contact" className="py-24 bg-surface-800/30">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="section-padding relative">
+      <div className="container-custom">
         <SectionHeading
-          label="Get In Touch"
-          title="Let's Work Together"
-          subtitle="Have a project in mind? I'd love to hear about it. Drop me a message and I'll get back to you within 24 hours."
+          eyebrow="Contact"
+          title="Let's Work"
+          highlight="Together"
+          subtitle="Have a project in mind? I'd love to hear about it. Send me a message and let's discuss."
         />
 
-        <div className="mt-14 grid lg:grid-cols-5 gap-10">
-          {/* Contact Info */}
-          <div className="lg:col-span-2 flex flex-col gap-6">
-            {contactInfo.map(({ icon: Icon, label, value, href, color }) => (
-              <motion.div
-                key={label}
-                initial={{ opacity: 0, x: -20 }}
+        <div className="grid lg:grid-cols-5 gap-8">
+          {/* Left — contact info */}
+          <div className="lg:col-span-2 space-y-4">
+            {/* Availability card */}
+            <motion.div
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="glass rounded-2xl p-6"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-sm font-medium text-white">Available for Work</span>
+              </div>
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-sm text-slate-400">
+                  <MapPin size={14} className="text-brand-400" />
+                  Pakistan (Remote / On-site)
+                </div>
+                <div className="flex items-center gap-2 text-sm text-slate-400">
+                  <Clock size={14} className="text-brand-400" />
+                  Response within 24 hours
+                </div>
+                <div className="flex items-center gap-2 text-sm text-slate-400">
+                  <CheckCircle2 size={14} className="text-emerald-400" />
+                  Open to freelance & full-time
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Contact links */}
+            {contactInfo.map((item, i) => (
+              <motion.a
+                key={item.label}
+                href={item.href}
+                target={item.href.startsWith('http') ? '_blank' : undefined}
+                rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                initial={{ opacity: 0, x: -24 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.07 }}
+                className="flex items-center gap-4 glass rounded-xl p-4 hover:-translate-y-0.5 hover:border-white/10 transition-all duration-200 group"
               >
-                <GlassCard className="flex items-center gap-4 p-5">
-                  <div className={`p-3 rounded-xl bg-surface-600 ${color}`}>
-                    <Icon size={20} />
-                  </div>
-                  <div>
-                    <p className="text-xs text-gray-500 uppercase tracking-wider mb-0.5">{label}</p>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`font-medium hover:underline ${color}`}
-                    >
-                      {value}
-                    </a>
-                  </div>
-                </GlassCard>
-              </motion.div>
+                <div className={`w-10 h-10 rounded-xl ${item.bg} flex items-center justify-center flex-shrink-0`}>
+                  <item.icon size={18} className={item.color} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-slate-500">{item.label}</p>
+                  <p className="text-sm font-medium text-white truncate group-hover:text-brand-300 transition-colors">
+                    {item.value}
+                  </p>
+                </div>
+              </motion.a>
             ))}
-
-            {/* WhatsApp CTA */}
-            <a
-              href="https://wa.me/923105203057"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-green-500/10 border border-green-500/30 text-green-400 font-semibold hover:bg-green-500/20 transition-all"
-            >
-              <MessageCircle size={20} />
-              Chat on WhatsApp
-            </a>
           </div>
 
-          {/* Contact Form */}
+          {/* Right — form */}
           <motion.div
-            className="lg:col-span-3"
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-3"
           >
-            <GlassCard className="p-8">
-              {success ? (
-                <div className="flex flex-col items-center justify-center py-12 text-center gap-4">
-                  <CheckCircle size={48} className="text-brand-400" />
-                  <h3 className="text-xl font-semibold text-white">Message Sent!</h3>
-                  <p className="text-gray-400">Thanks for reaching out. I'll reply within 24 hours.</p>
-                </div>
+            <div className="glass rounded-2xl p-8">
+              <h3 className="font-bold text-white text-lg mb-6">Send a Message</h3>
+
+              {status === 'success' ? (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="flex flex-col items-center justify-center py-12 text-center"
+                >
+                  <div className="w-16 h-16 rounded-full bg-emerald-900/30 flex items-center justify-center mb-4">
+                    <CheckCircle2 size={32} className="text-emerald-400" />
+                  </div>
+                  <h4 className="text-xl font-bold text-white mb-2">Message Sent!</h4>
+                  <p className="text-slate-400">Thanks for reaching out. I'll get back to you within 24 hours.</p>
+                </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                  <div className="grid sm:grid-cols-2 gap-5">
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm text-gray-400 mb-1.5">Name</label>
+                      <label className="text-xs font-medium text-slate-400 block mb-1.5">Your Name</label>
                       <input
+                        type="text"
                         name="name"
                         value={form.name}
                         onChange={handleChange}
+                        placeholder="John Doe"
                         required
-                        placeholder="Your name"
-                        className="w-full px-4 py-3 rounded-xl bg-surface-700 border border-surface-500 text-white placeholder-gray-600 focus:outline-none focus:border-brand-500 transition-colors"
+                        className={inputClass}
                       />
                     </div>
                     <div>
-                      <label className="block text-sm text-gray-400 mb-1.5">Email</label>
+                      <label className="text-xs font-medium text-slate-400 block mb-1.5">Email Address</label>
                       <input
-                        name="email"
                         type="email"
+                        name="email"
                         value={form.email}
                         onChange={handleChange}
+                        placeholder="john@example.com"
                         required
-                        placeholder="your@email.com"
-                        className="w-full px-4 py-3 rounded-xl bg-surface-700 border border-surface-500 text-white placeholder-gray-600 focus:outline-none focus:border-brand-500 transition-colors"
+                        className={inputClass}
                       />
                     </div>
                   </div>
-
                   <div>
-                    <label className="block text-sm text-gray-400 mb-1.5">Subject</label>
+                    <label className="text-xs font-medium text-slate-400 block mb-1.5">Subject</label>
                     <input
+                      type="text"
                       name="subject"
                       value={form.subject}
                       onChange={handleChange}
+                      placeholder="Project Inquiry / Collaboration"
                       required
-                      placeholder="Project inquiry..."
-                      className="w-full px-4 py-3 rounded-xl bg-surface-700 border border-surface-500 text-white placeholder-gray-600 focus:outline-none focus:border-brand-500 transition-colors"
+                      className={inputClass}
                     />
                   </div>
-
                   <div>
-                    <label className="block text-sm text-gray-400 mb-1.5">Message</label>
+                    <label className="text-xs font-medium text-slate-400 block mb-1.5">Message</label>
                     <textarea
                       name="message"
                       value={form.message}
                       onChange={handleChange}
+                      placeholder="Tell me about your project, timeline, and budget..."
                       required
                       rows={5}
-                      placeholder="Tell me about your project..."
-                      className="w-full px-4 py-3 rounded-xl bg-surface-700 border border-surface-500 text-white placeholder-gray-600 focus:outline-none focus:border-brand-500 transition-colors resize-none"
+                      className={`${inputClass} resize-none`}
                     />
                   </div>
-
                   <button
                     type="submit"
-                    disabled={loading}
-                    className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-white font-semibold transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                    disabled={status === 'loading'}
+                    className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white font-semibold text-sm transition-all duration-200 shadow-lg hover:shadow-brand-600/30 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    {loading ? (
-                      <span className="animate-spin border-2 border-white border-t-transparent rounded-full w-5 h-5" />
+                    {status === 'loading' ? (
+                      <>
+                        <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                        Sending...
+                      </>
                     ) : (
                       <>
-                        <Send size={18} /> Send Message
+                        <Send size={16} /> Send Message
                       </>
                     )}
                   </button>
                 </form>
               )}
-            </GlassCard>
+            </div>
           </motion.div>
         </div>
       </div>

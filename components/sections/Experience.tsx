@@ -1,145 +1,139 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { SectionHeading } from '@/components/ui'
-import { Briefcase, Calendar, CheckCircle2 } from 'lucide-react'
+import { Briefcase, Calendar, CheckCircle2, Code2, GraduationCap } from 'lucide-react'
+import { SectionHeading, Badge } from '@/components/ui'
 
 const experiences = [
   {
-    title: 'Senior Laravel Developer',
-    company: 'TechFlow Solutions (Remote)',
-    period: 'Mar 2023 – Present',
-    type: 'Full-time Contract',
-    description: 'Leading backend development for a multi-tenant SaaS platform serving 200+ businesses. Architected microservice APIs, optimized database performance by 60%, and mentored junior developers.',
-    highlights: [
-      'Reduced API response time from 800ms to 120ms via Redis caching',
-      'Implemented event-driven architecture with Laravel Queues',
-      'Built automated testing suite achieving 85% code coverage',
-      'Managed CI/CD pipelines with GitHub Actions + Forge',
+    type: 'work',
+    role: 'Laravel Developer',
+    company: 'Freelance / Self-Employed',
+    period: '2023 – Present',
+    duration: '1+ Year',
+    description: 'Delivering full-stack web applications and REST APIs for clients across Pakistan. Building POS, ERP, and management systems from the ground up.',
+    achievements: [
+      'Developed Pick & Drop Management System with real-time parent notifications',
+      'Built ERP platform with HR, attendance, and payroll modules',
+      'Created complete POS system with inventory and invoice management',
+      'Designed and documented REST APIs for mobile app integrations',
+      'Implemented role-based access control across multiple platforms',
     ],
-    tags: ['Laravel 11', 'Redis', 'MySQL', 'Docker', 'PHPUnit'],
-    gradient: 'from-brand-500 to-brand-400',
+    tags: ['Laravel', 'PHP', 'MySQL', 'REST API', 'Vue.js'],
+    color: 'from-brand-600 to-brand-400',
+    icon: Briefcase,
   },
   {
-    title: 'Full-Stack PHP Developer',
-    company: 'Nexora Digital (Freelance)',
-    period: 'Jan 2021 – Feb 2023',
-    type: 'Freelance',
-    description: 'Delivered 30+ web applications for international clients across retail, healthcare, and education sectors. Built POS systems, inventory managers, and HR dashboards.',
-    highlights: [
-      'Designed & delivered complete POS system for chain of 12 stores',
-      'Built school ERP used by 5,000+ students and 300 staff',
-      'Integrated 10+ third-party APIs (Stripe, Twilio, Firebase)',
-      'Maintained 4.9★ rating on Upwork with $80K+ earned',
+    type: 'work',
+    role: 'PHP / Laravel Developer (Internship)',
+    company: 'Tech Company — Pakistan',
+    period: '2023',
+    duration: '6 Months',
+    description: 'Gained hands-on experience in Laravel development, working on real-world web applications and learning enterprise development workflows.',
+    achievements: [
+      'Built CRUD applications using Laravel MVC architecture',
+      'Worked with MySQL database design and Eloquent ORM',
+      'Implemented authentication and authorization systems',
+      'Collaborated on REST API development and testing with Postman',
     ],
-    tags: ['Laravel', 'Vue.js', 'MySQL', 'Stripe', 'Livewire'],
-    gradient: 'from-accent-500 to-purple-400',
+    tags: ['Laravel', 'PHP', 'MySQL', 'Bootstrap', 'jQuery'],
+    color: 'from-accent-700 to-accent-500',
+    icon: Code2,
   },
   {
-    title: 'Backend Developer',
-    company: 'CodeNest Agency (Lahore)',
-    period: 'Jun 2019 – Dec 2020',
-    type: 'Full-time',
-    description: 'Developed backend systems and REST APIs for web and mobile applications. Collaborated with a team of 8 developers on e-commerce and fintech projects.',
-    highlights: [
-      'Built REST APIs consumed by iOS and Android apps',
-      'Implemented real-time features with Pusher WebSockets',
-      'Contributed to 15+ client projects from scratch to deployment',
-      'Introduced Laravel best practices and code review culture',
+    type: 'education',
+    role: 'BS Software Engineering',
+    company: 'University — Pakistan',
+    period: '2020 – 2024',
+    duration: '4 Years',
+    description: 'Bachelor\'s degree in Software Engineering with coursework covering web development, database systems, software architecture, and object-oriented programming.',
+    achievements: [
+      'Studied software engineering principles and design patterns',
+      'Completed projects in web development and database design',
+      'Learned algorithms, data structures, and system design',
+      'Developed final year project using Laravel and MySQL',
     ],
-    tags: ['Laravel', 'PHP', 'MySQL', 'REST API', 'Pusher'],
-    gradient: 'from-orange-500 to-amber-400',
-  },
-  {
-    title: 'Junior PHP Developer',
-    company: 'WebCraft Studio (Lahore)',
-    period: 'Aug 2018 – May 2019',
-    type: 'Full-time',
-    description: 'Started career building custom WordPress plugins and PHP web applications. Learned core Laravel principles and object-oriented programming under senior mentorship.',
-    highlights: [
-      'Built 20+ custom WordPress plugins',
-      'Learned Laravel MVC and RESTful design',
-      'Developed first full CRUD application from scratch',
-    ],
-    tags: ['PHP', 'WordPress', 'MySQL', 'jQuery', 'Bootstrap'],
-    gradient: 'from-green-500 to-emerald-400',
+    tags: ['Software Engineering', 'Web Dev', 'OOP', 'Databases'],
+    color: 'from-emerald-700 to-emerald-500',
+    icon: GraduationCap,
   },
 ]
 
 export default function Experience() {
   return (
-    <section id="experience" className="section-padding">
-      <div className="max-w-5xl mx-auto">
+    <section id="experience" className="section-padding relative">
+      <div className="container-custom">
         <SectionHeading
-          label="// career"
-          title="Work Experience"
-          subtitle="A journey of continuous growth, real-world projects, and delivered results."
+          eyebrow="Experience"
+          title="My Professional"
+          highlight="Journey"
+          subtitle="Building real-world software since I started — from internships to production systems."
         />
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-brand-500 via-accent-500 to-transparent hidden sm:block" />
+        <div className="relative max-w-3xl mx-auto">
+          {/* Vertical timeline line */}
+          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 timeline-connector opacity-30 hidden sm:block" />
 
-          <div className="space-y-10">
+          <div className="space-y-8">
             {experiences.map((exp, i) => (
               <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
+                key={exp.role}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.15 }}
-                className={`relative grid md:grid-cols-2 gap-6 ${i % 2 === 0 ? '' : 'md:direction-rtl'}`}
+                className={`relative flex gap-6 ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
               >
-                {/* Timeline dot */}
-                <div className="absolute left-6 md:left-1/2 -translate-x-1/2 top-6 hidden sm:flex">
-                  <div className={`w-4 h-4 rounded-full bg-gradient-to-br ${exp.gradient} shadow-glow ring-4 ring-surface-900`} />
+                {/* Timeline dot (desktop) */}
+                <div className="absolute left-6 md:left-1/2 -translate-x-1/2 top-6 hidden sm:block">
+                  <div className={`w-4 h-4 rounded-full bg-gradient-to-br ${exp.color} shadow-lg ring-4 ring-surface-900`} />
                 </div>
 
-                {/* Left/Right placement */}
-                <div className={`${i % 2 === 0 ? 'md:pr-12 md:text-right' : 'md:col-start-2 md:pl-12'}`}>
-                  {i % 2 === 0 ? (
-                    <div className="hidden md:flex flex-col items-end">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Calendar size={14} className="text-brand-400" />
-                        <span className="text-brand-400 text-sm font-mono">{exp.period}</span>
+                {/* Spacer for alternating layout */}
+                <div className="hidden md:block flex-1" />
+
+                {/* Card */}
+                <div className="flex-1 md:max-w-[calc(50%-2rem)]">
+                  <div className="glass rounded-2xl p-6 hover:-translate-y-1 transition-all duration-300">
+                    {/* Header */}
+                    <div className="flex items-start gap-3 mb-4">
+                      <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${exp.color} flex items-center justify-center flex-shrink-0`}>
+                        <exp.icon size={18} className="text-white" />
                       </div>
-                      <span className="px-3 py-1 rounded-full text-xs font-mono border border-brand-500/20 bg-brand-500/10 text-brand-400">
-                        {exp.type}
-                      </span>
-                    </div>
-                  ) : (
-                    <div className="glass rounded-2xl p-6 border border-white/5 hover:border-brand-500/20 hover:shadow-glow transition-all duration-300">
-                      <ExperienceCard exp={exp} />
-                    </div>
-                  )}
-                </div>
-
-                <div className={`${i % 2 === 0 ? 'md:pl-12' : 'md:col-start-1 md:row-start-1 md:pr-12 md:text-right'}`}>
-                  {i % 2 === 0 ? (
-                    <div className="glass rounded-2xl p-6 border border-white/5 hover:border-brand-500/20 hover:shadow-glow transition-all duration-300">
-                      <ExperienceCard exp={exp} />
-                    </div>
-                  ) : (
-                    <div className="hidden md:flex flex-col items-end">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Calendar size={14} className="text-brand-400" />
-                        <span className="text-brand-400 text-sm font-mono">{exp.period}</span>
+                      <div className="flex-1 min-w-0">
+                        <h3 className="font-bold text-white text-sm leading-tight">{exp.role}</h3>
+                        <p className="text-brand-400 text-xs mt-0.5">{exp.company}</p>
+                        <div className="flex items-center gap-2 mt-1.5">
+                          <span className="flex items-center gap-1 text-xs text-slate-500">
+                            <Calendar size={10} /> {exp.period}
+                          </span>
+                          <Badge variant={exp.type === 'education' ? 'accent' : 'brand'} className="text-[10px]">
+                            {exp.duration}
+                          </Badge>
+                        </div>
                       </div>
-                      <span className="px-3 py-1 rounded-full text-xs font-mono border border-brand-500/20 bg-brand-500/10 text-brand-400">
-                        {exp.type}
-                      </span>
                     </div>
-                  )}
-                </div>
 
-                {/* Mobile: full width */}
-                <div className="md:hidden col-span-2 pl-10">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Calendar size={13} className="text-brand-400" />
-                    <span className="text-brand-400 text-xs font-mono">{exp.period}</span>
-                  </div>
-                  <div className="glass rounded-2xl p-5 border border-white/5">
-                    <ExperienceCard exp={exp} />
+                    <p className="text-sm text-slate-400 leading-relaxed mb-4">
+                      {exp.description}
+                    </p>
+
+                    {/* Achievements */}
+                    <ul className="space-y-1.5 mb-4">
+                      {exp.achievements.map(a => (
+                        <li key={a} className="flex items-start gap-2 text-xs text-slate-400">
+                          <CheckCircle2 size={11} className="text-brand-400 mt-0.5 flex-shrink-0" />
+                          {a}
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* Tags */}
+                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/5">
+                      {exp.tags.map(tag => (
+                        <span key={tag} className="tech-tag">{tag}</span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -148,40 +142,5 @@ export default function Experience() {
         </div>
       </div>
     </section>
-  )
-}
-
-function ExperienceCard({ exp }: { exp: typeof experiences[0] }) {
-  return (
-    <>
-      <div className="flex items-start gap-3 mb-4">
-        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${exp.gradient} flex items-center justify-center flex-shrink-0`}>
-          <Briefcase size={16} className="text-white" />
-        </div>
-        <div>
-          <h3 className="font-display font-bold text-white text-base">{exp.title}</h3>
-          <p className="text-brand-400 text-sm font-mono">{exp.company}</p>
-        </div>
-      </div>
-
-      <p className="text-slate-400 text-sm leading-relaxed mb-4">{exp.description}</p>
-
-      <div className="space-y-1.5 mb-4">
-        {exp.highlights.map((h, i) => (
-          <div key={i} className="flex items-start gap-2">
-            <CheckCircle2 size={13} className="text-brand-400 mt-0.5 flex-shrink-0" />
-            <span className="text-slate-400 text-xs">{h}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="flex flex-wrap gap-1.5">
-        {exp.tags.map((tag) => (
-          <span key={tag} className="px-2 py-1 rounded-md bg-surface-600/50 text-slate-500 text-xs font-mono border border-white/5">
-            {tag}
-          </span>
-        ))}
-      </div>
-    </>
   )
 }

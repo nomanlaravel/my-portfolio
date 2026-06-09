@@ -3,93 +3,170 @@
 import { motion } from 'framer-motion'
 import { clsx } from 'clsx'
 
-// Section heading with gradient accent line
-export function SectionHeading({ label, title, subtitle }: {
-  label: string
+// Section Heading
+interface SectionHeadingProps {
+  eyebrow?: string
   title: string
+  highlight?: string
   subtitle?: string
-}) {
+  centered?: boolean
+}
+
+export function SectionHeading({ eyebrow, title, highlight, subtitle, centered = true }: SectionHeadingProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="text-center mb-16"
+      className={clsx('mb-12 md:mb-16', centered && 'text-center')}
     >
-      <span className="inline-block font-mono text-brand-400 text-sm tracking-widest uppercase mb-3">
-        {label}
-      </span>
-      <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">
-        {title}
+      {eyebrow && (
+        <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-brand-400 mb-3">
+          {eyebrow}
+        </span>
+      )}
+      <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
+        {title}{' '}
+        {highlight && <span className="gradient-text">{highlight}</span>}
       </h2>
       {subtitle && (
-        <p className="text-slate-400 max-w-xl mx-auto text-lg">{subtitle}</p>
+        <p className="mt-4 text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
+          {subtitle}
+        </p>
       )}
-      <div className="mt-5 flex items-center justify-center gap-2">
-        <div className="h-px w-12 bg-brand-500" />
-        <div className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-        <div className="h-px w-32 bg-gradient-to-r from-brand-500 to-accent-500" />
-        <div className="h-1.5 w-1.5 rounded-full bg-accent-400" />
-        <div className="h-px w-12 bg-accent-500" />
-      </div>
     </motion.div>
   )
 }
 
-// Badge pill
-export function Badge({ children, color = 'teal' }: { children: React.ReactNode; color?: 'teal' | 'purple' | 'orange' }) {
-  const colors = {
-    teal: 'bg-brand-500/10 text-brand-400 border-brand-500/20',
-    purple: 'bg-accent-500/10 text-accent-400 border-accent-500/20',
-    orange: 'bg-orange-500/10 text-orange-400 border-orange-500/20',
+// Badge
+interface BadgeProps {
+  children: React.ReactNode
+  variant?: 'brand' | 'accent' | 'surface' | 'green' | 'yellow'
+  className?: string
+}
+
+export function Badge({ children, variant = 'brand', className }: BadgeProps) {
+  const variants = {
+    brand: 'bg-brand-900/60 text-brand-300 border-brand-800/60',
+    accent: 'bg-accent-600/20 text-accent-400 border-accent-600/30',
+    surface: 'bg-surface-600/60 text-slate-300 border-surface-500/60',
+    green: 'bg-emerald-900/40 text-emerald-400 border-emerald-800/50',
+    yellow: 'bg-yellow-900/40 text-yellow-400 border-yellow-800/50',
   }
+
   return (
-    <span className={clsx('inline-block px-3 py-1 rounded-full text-xs font-mono border font-medium', colors[color])}>
+    <span className={clsx(
+      'inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border',
+      variants[variant],
+      className
+    )}>
       {children}
     </span>
   )
 }
 
-// Gradient button
+// GradientButton
+interface GradientButtonProps {
+  children: React.ReactNode
+  href?: string
+  onClick?: () => void
+  variant?: 'primary' | 'outline' | 'ghost'
+  size?: 'sm' | 'md' | 'lg'
+  className?: string
+  target?: string
+  rel?: string
+  type?: 'button' | 'submit' | 'reset'
+  disabled?: boolean
+}
+
 export function GradientButton({
   children,
   href,
   onClick,
   variant = 'primary',
+  size = 'md',
   className,
-  type,
-}: {
-  children: React.ReactNode
-  href?: string
-  onClick?: () => void
-  variant?: 'primary' | 'outline'
-  className?: string
-  type?: 'button' | 'submit'
-}) {
-  const base = 'inline-flex items-center gap-2 px-6 py-3 rounded-lg font-display font-semibold text-sm transition-all duration-300'
-  const primary = 'bg-gradient-to-r from-brand-500 to-accent-500 text-white hover:shadow-glow hover:scale-105 active:scale-95'
-  const outline = 'border border-brand-500/40 text-brand-400 hover:border-brand-400 hover:bg-brand-500/10 hover:scale-105'
+  target,
+  rel,
+  type = 'button',
+  disabled,
+}: GradientButtonProps) {
+  const sizes = {
+    sm: 'px-4 py-2 text-sm',
+    md: 'px-6 py-3 text-sm',
+    lg: 'px-8 py-4 text-base',
+  }
 
-  const cls = clsx(base, variant === 'primary' ? primary : outline, className)
+  const base = clsx(
+    'inline-flex items-center gap-2 font-semibold rounded-xl transition-all duration-200 focus-visible:outline-2 focus-visible:outline-brand-400',
+    sizes[size],
+    disabled && 'opacity-60 cursor-not-allowed',
+    variant === 'primary' && 'bg-gradient-to-r from-brand-600 to-brand-500 text-white hover:from-brand-500 hover:to-brand-400 shadow-lg hover:shadow-brand-600/30 hover:-translate-y-0.5',
+    variant === 'outline' && 'border border-brand-600/60 text-brand-400 hover:bg-brand-900/40 hover:border-brand-500',
+    variant === 'ghost' && 'text-slate-300 hover:text-white hover:bg-surface-600/40',
+    className
+  )
 
-  if (href) return <a href={href} className={cls} target="_blank" rel="noopener noreferrer">{children}</a>
-  return <button type={type || 'button'} onClick={onClick} className={cls}>{children}</button>
+  if (href) {
+    return (
+      <a href={href} className={base} target={target} rel={rel}>
+        {children}
+      </a>
+    )
+  }
+
+  return (
+    <button onClick={onClick} className={base} type={type} disabled={disabled}>
+      {children}
+    </button>
+  )
 }
 
-// Glass card
-export function GlassCard({ children, className, hover = true }: {
+// GlassCard
+interface GlassCardProps {
   children: React.ReactNode
   className?: string
   hover?: boolean
-}) {
+  glow?: boolean
+}
+
+export function GlassCard({ children, className, hover = false, glow = false }: GlassCardProps) {
   return (
     <div className={clsx(
       'glass rounded-2xl p-6',
-      hover && 'hover:border-brand-500/20 hover:shadow-glow transition-all duration-300',
+      hover && 'project-card cursor-pointer',
+      glow && 'hover:glow-brand',
       className
     )}>
       {children}
     </div>
+  )
+}
+
+// AnimatedCounter
+interface AnimatedCounterProps {
+  value: number
+  suffix?: string
+  duration?: number
+}
+
+export function AnimatedCounter({ value, suffix = '', duration = 2 }: AnimatedCounterProps) {
+  return (
+    <motion.span
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+    >
+      <motion.span
+        initial={{ count: 0 } as { count: number }}
+        whileInView={{ count: value } as { count: number }}
+        viewport={{ once: true }}
+        transition={{ duration, ease: 'easeOut' }}
+      >
+        {value}
+      </motion.span>
+      {suffix}
+    </motion.span>
   )
 }

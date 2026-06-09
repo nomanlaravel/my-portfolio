@@ -2,243 +2,304 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { SectionHeading, Badge } from '@/components/ui'
-import { ExternalLink, Github, Star } from 'lucide-react'
+import {
+  ExternalLink, Github, Star, ShoppingCart, Building2,
+  Bus, Code2, BarChart3, CheckCircle2, Zap, Shield, Bell, MapPin, Users
+} from 'lucide-react'
+import { SectionHeading, Badge, GradientButton } from '@/components/ui'
 
-const categories = ['All', 'SaaS', 'POS', 'API', 'Dashboard']
+type Category = 'All' | 'POS' | 'ERP' | 'Transport' | 'API'
+
+const categories: Category[] = ['All', 'POS', 'ERP', 'Transport', 'API']
 
 const projects = [
   {
     id: 1,
-    title: 'SaaS Invoice & Billing Platform',
-    description: 'Multi-tenant SaaS application for invoice management, subscription billing, and financial reporting. Features Stripe integration, PDF generation, and role-based access control.',
-    category: 'SaaS',
-    tags: ['Laravel', 'Livewire', 'Stripe', 'MySQL', 'Redis'],
-    gradient: 'from-brand-600 to-brand-400',
-    emoji: '💳',
-    stars: 48,
+    title: 'POS Management System',
+    category: 'POS' as Category,
+    description: 'A complete Point of Sale system for inventory management, sales tracking, invoice generation, customer management, and detailed reporting dashboards.',
+    emoji: '🛒',
+    icon: ShoppingCart,
+    gradient: 'from-brand-700 to-brand-500',
+    accentColor: 'text-brand-400',
+    accentBg: 'bg-brand-900/40',
+    tags: ['Laravel', 'MySQL', 'Bootstrap', 'jQuery', 'AJAX'],
+    status: 'Live',
+    stars: 18,
     featured: true,
     demo: '#',
-    github: '#',
-    status: 'Live',
+    github: 'https://github.com/nomanlaravel',
+    features: [
+      'Real-time inventory tracking',
+      'Invoice & receipt generation',
+      'Customer management & history',
+      'Sales analytics dashboard',
+      'Multi-payment method support',
+      'Low-stock alerts & notifications',
+    ],
+    screenshots: [
+      { label: 'Dashboard', color: 'from-brand-900 to-surface-800', icon: BarChart3 },
+      { label: 'Invoice', color: 'from-surface-800 to-brand-900', icon: ShoppingCart },
+      { label: 'Inventory', color: 'from-brand-800 to-surface-900', icon: CheckCircle2 },
+    ],
   },
   {
     id: 2,
-    title: 'POS & Inventory System',
-    description: 'Full-featured Point of Sale system with barcode scanning, real-time inventory tracking, supplier management, and detailed analytics dashboard with Chart.js.',
-    category: 'POS',
-    tags: ['Laravel', 'Vue.js', 'MySQL', 'Barcode.js'],
-    gradient: 'from-orange-600 to-amber-400',
-    emoji: '🏪',
-    stars: 62,
+    title: 'ERP Management System',
+    category: 'ERP' as Category,
+    description: 'Enterprise Resource Planning system with modules for employee management, attendance tracking, reporting, workflow automation, and multi-department administration.',
+    emoji: '🏢',
+    icon: Building2,
+    gradient: 'from-accent-700 to-accent-500',
+    accentColor: 'text-accent-400',
+    accentBg: 'bg-accent-600/10',
+    tags: ['Laravel', 'MySQL', 'Vue.js', 'REST API', 'Bootstrap'],
+    status: 'Live',
+    stars: 24,
     featured: true,
     demo: '#',
-    github: '#',
-    status: 'Live',
+    github: 'https://github.com/nomanlaravel',
+    features: [
+      'Employee management & profiles',
+      'Attendance & leave tracking',
+      'Payroll & salary processing',
+      'Department workflow automation',
+      'Report generation & export',
+      'Role-based access control',
+    ],
+    screenshots: [
+      { label: 'HR Module', color: 'from-accent-900 to-surface-800', icon: Users },
+      { label: 'Reports', color: 'from-surface-800 to-accent-900', icon: BarChart3 },
+      { label: 'Payroll', color: 'from-accent-800 to-surface-900', icon: CheckCircle2 },
+    ],
   },
   {
     id: 3,
-    title: 'HR & Attendance Management',
-    description: 'Comprehensive HR system with biometric attendance integration, leave management, payroll processing, and department-wise reporting for enterprise clients.',
-    category: 'Dashboard',
-    tags: ['Laravel', 'Inertia.js', 'React', 'PostgreSQL'],
-    gradient: 'from-accent-600 to-purple-400',
-    emoji: '👥',
-    stars: 35,
-    featured: false,
-    demo: '#',
-    github: '#',
+    title: 'Pick & Drop Management System',
+    category: 'Transport' as Category,
+    description: 'A school transportation platform enabling real-time student tracking, parent notifications, attendance monitoring, and secure pickup/drop-off management.',
+    emoji: '🚌',
+    icon: Bus,
+    gradient: 'from-emerald-700 to-emerald-500',
+    accentColor: 'text-emerald-400',
+    accentBg: 'bg-emerald-900/20',
+    tags: ['Laravel', 'MySQL', 'REST API', 'Real-time', 'Bootstrap'],
     status: 'Live',
+    stars: 15,
+    featured: true,
+    demo: '#',
+    github: 'https://github.com/nomanlaravel',
+    features: [
+      'Real-time GPS tracking',
+      'Parent notification system',
+      'Student attendance monitoring',
+      'Route optimization',
+      'Role-based dashboards',
+      'Secure pickup verification',
+    ],
+    screenshots: [
+      { label: 'Live Tracking', color: 'from-emerald-900 to-surface-800', icon: MapPin },
+      { label: 'Parent App', color: 'from-surface-800 to-emerald-900', icon: Bell },
+      { label: 'Admin Panel', color: 'from-emerald-800 to-surface-900', icon: Shield },
+    ],
   },
   {
     id: 4,
-    title: 'Multi-Restaurant Food Delivery API',
-    description: 'Scalable REST API powering a food delivery platform. Handles real-time order tracking, rider assignment, push notifications, and multi-restaurant management.',
-    category: 'API',
-    tags: ['Laravel', 'Sanctum', 'Pusher', 'Redis', 'Firebase'],
-    gradient: 'from-green-600 to-emerald-400',
-    emoji: '🍔',
-    stars: 91,
+    title: 'REST API Development',
+    category: 'API' as Category,
+    description: 'Comprehensive REST API development expertise — from authentication and mobile integrations to real-time updates, third-party services, and performance optimization.',
+    emoji: '⚡',
+    icon: Code2,
+    gradient: 'from-yellow-700 to-orange-500',
+    accentColor: 'text-yellow-400',
+    accentBg: 'bg-yellow-900/20',
+    tags: ['Laravel Sanctum', 'JWT', 'OAuth2', 'Postman', 'OpenAPI'],
+    status: 'Available',
+    stars: 30,
     featured: true,
-    demo: '#',
-    github: '#',
-    status: 'Live',
-  },
-  {
-    id: 5,
-    title: 'E-Commerce CRUD Platform',
-    description: 'Full-stack e-commerce solution with product management, cart system, payment gateway integration, order tracking, and admin panel built with Filament.',
-    category: 'SaaS',
-    tags: ['Laravel', 'Filament', 'Alpine.js', 'Tailwind'],
-    gradient: 'from-cyan-600 to-blue-400',
-    emoji: '🛒',
-    stars: 27,
-    featured: false,
-    demo: '#',
-    github: '#',
-    status: 'Open Source',
-  },
-  {
-    id: 6,
-    title: 'School Management System',
-    description: 'Comprehensive school ERP covering student enrollment, timetable generation, grade management, parent portal, and fee collection with detailed reporting.',
-    category: 'Dashboard',
-    tags: ['Laravel', 'Vue.js', 'MySQL', 'Chart.js'],
-    gradient: 'from-pink-600 to-rose-400',
-    emoji: '🎓',
-    stars: 44,
-    featured: false,
-    demo: '#',
-    github: '#',
-    status: 'Live',
+    demo: null,
+    github: 'https://github.com/nomanlaravel',
+    features: [
+      'RESTful API architecture',
+      'JWT / Sanctum authentication',
+      'Mobile app integrations',
+      'Real-time location APIs',
+      'Third-party service integration',
+      'Rate limiting & optimization',
+    ],
+    screenshots: [
+      { label: 'Auth API', color: 'from-yellow-900 to-surface-800', icon: Shield },
+      { label: 'Data Flow', color: 'from-surface-800 to-orange-900', icon: Zap },
+      { label: 'Docs', color: 'from-orange-800 to-surface-900', icon: Code2 },
+    ],
   },
 ]
 
+function MockScreenshot({ label, color, icon: Icon }: { label: string; color: string; icon: any }) {
+  return (
+    <div className={`relative rounded-lg overflow-hidden bg-gradient-to-br ${color} border border-white/5 aspect-video flex flex-col`}>
+      {/* Fake browser bar */}
+      <div className="flex items-center gap-1.5 px-3 py-2 bg-surface-800/80 border-b border-white/5">
+        <span className="w-2 h-2 rounded-full bg-red-500/60" />
+        <span className="w-2 h-2 rounded-full bg-yellow-500/60" />
+        <span className="w-2 h-2 rounded-full bg-green-500/60" />
+        <div className="ml-2 flex-1 h-3 rounded-sm bg-surface-600/60 text-[8px] text-slate-500 flex items-center px-2">
+          localhost:8000
+        </div>
+      </div>
+      {/* Fake content */}
+      <div className="flex-1 p-3 flex flex-col gap-2">
+        <div className="flex items-center gap-2">
+          <Icon size={12} className="text-white/60" />
+          <div className="h-2 w-20 rounded bg-white/10" />
+        </div>
+        <div className="h-1.5 w-full rounded bg-white/5" />
+        <div className="h-1.5 w-3/4 rounded bg-white/5" />
+        <div className="grid grid-cols-3 gap-1.5 mt-1">
+          {[1, 2, 3].map(i => (
+            <div key={i} className="h-8 rounded bg-white/5 border border-white/5" />
+          ))}
+        </div>
+        <div className="h-1.5 w-full rounded bg-white/5" />
+        <div className="h-1.5 w-2/3 rounded bg-white/5" />
+      </div>
+      <div className="absolute inset-0 flex items-center justify-center">
+        <span className="text-[10px] text-white/30 font-medium">{label}</span>
+      </div>
+    </div>
+  )
+}
+
 export default function Projects() {
-  const [activeCategory, setActiveCategory] = useState('All')
+  const [activeCategory, setActiveCategory] = useState<Category>('All')
 
   const filtered = projects.filter(
-    (p) => activeCategory === 'All' || p.category === activeCategory
+    p => activeCategory === 'All' || p.category === activeCategory
   )
 
   return (
-    <section id="projects" className="section-padding">
-      <div className="max-w-7xl mx-auto">
+    <section id="projects" className="section-padding relative">
+      <div className="container-custom">
         <SectionHeading
-          label="// my work"
-          title="Featured Projects"
-          subtitle="A selection of real-world applications I've designed, built, and shipped."
+          eyebrow="Projects"
+          title="Work I'm"
+          highlight="Proud Of"
+          subtitle="Production-ready applications built to solve real business problems."
         />
 
         {/* Filter tabs */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex flex-wrap gap-2 justify-center mb-12"
-        >
-          {categories.map((cat) => (
+        <div className="flex flex-wrap justify-center gap-2 mb-10">
+          {categories.map(cat => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2 rounded-xl text-sm font-mono transition-all duration-200 ${
+              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
                 activeCategory === cat
-                  ? 'bg-gradient-to-r from-brand-500 to-accent-500 text-white shadow-glow'
-                  : 'glass-light text-slate-400 hover:text-white border border-white/5'
+                  ? 'bg-brand-600 text-white shadow-lg shadow-brand-600/20'
+                  : 'glass text-slate-400 hover:text-white hover:bg-surface-600/40'
               }`}
             >
               {cat}
             </button>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Project grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence>
-            {filtered.map((project, i) => (
+        {/* Project cards */}
+        <div className="grid lg:grid-cols-2 gap-6">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project) => (
               <motion.div
                 key={project.id}
                 layout
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="group glass rounded-2xl overflow-hidden border border-white/5 hover:border-brand-500/20 hover:shadow-glow transition-all duration-300"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.3 }}
+                className="glass rounded-2xl overflow-hidden group hover:-translate-y-1 transition-all duration-300 hover:shadow-2xl hover:shadow-black/30"
               >
-                {/* Project preview */}
-                <div className={`relative h-40 bg-gradient-to-br ${project.gradient} flex items-center justify-center overflow-hidden`}>
-                  <div className="absolute inset-0 bg-black/20" />
-                  <span className="relative text-6xl">{project.emoji}</span>
-                  {project.featured && (
-                    <div className="absolute top-3 left-3 flex items-center gap-1 px-2 py-1 rounded-lg bg-black/40 backdrop-blur-sm">
-                      <Star size={10} className="text-yellow-400 fill-yellow-400" />
-                      <span className="text-yellow-400 text-xs font-mono">Featured</span>
+                {/* Header */}
+                <div className={`relative p-6 bg-gradient-to-br ${project.gradient} opacity-90`}>
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-3">
+                      <span className="text-3xl">{project.emoji}</span>
+                      <div>
+                        <h3 className="font-bold text-white text-lg">{project.title}</h3>
+                        <div className="flex items-center gap-2 mt-1">
+                          <Badge variant={project.status === 'Live' ? 'green' : 'yellow'}>
+                            {project.status === 'Live' ? '● Live' : '◆ Available'}
+                          </Badge>
+                          <span className="flex items-center gap-1 text-white/60 text-xs">
+                            <Star size={10} className="fill-white/40" /> {project.stars}
+                          </span>
+                        </div>
+                      </div>
                     </div>
-                  )}
-                  <div className="absolute top-3 right-3 px-2 py-1 rounded-lg bg-black/40 backdrop-blur-sm">
-                    <span className="text-green-400 text-xs font-mono">{project.status}</span>
+                    <Badge variant="surface" className="text-white/70 border-white/10 bg-white/10">
+                      {project.category}
+                    </Badge>
                   </div>
-                  {/* Hover overlay */}
-                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
-                    <a
-                      href={project.demo}
-                      className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:bg-brand-500 transition-all"
-                      aria-label="Live demo"
-                    >
-                      <ExternalLink size={16} />
-                    </a>
-                    <a
-                      href={project.github}
-                      className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:bg-brand-500 transition-all"
-                      aria-label="GitHub"
-                    >
-                      <Github size={16} />
-                    </a>
-                  </div>
-                </div>
 
-                {/* Content */}
-                <div className="p-5">
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <h3 className="font-display font-bold text-white text-base leading-snug group-hover:text-brand-400 transition-colors">
-                      {project.title}
-                    </h3>
-                    <div className="flex items-center gap-1 flex-shrink-0">
-                      <Star size={12} className="text-yellow-400 fill-yellow-400" />
-                      <span className="text-slate-500 text-xs font-mono">{project.stars}</span>
-                    </div>
-                  </div>
-                  <p className="text-slate-500 text-sm leading-relaxed mb-4 line-clamp-2">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2 py-1 rounded-md bg-surface-600/50 text-slate-400 text-xs font-mono border border-white/5"
-                      >
-                        {tag}
-                      </span>
+                  {/* Mock screenshots */}
+                  <div className="grid grid-cols-3 gap-2 mt-5">
+                    {project.screenshots.map((ss) => (
+                      <MockScreenshot key={ss.label} {...ss} />
                     ))}
                   </div>
                 </div>
 
-                {/* Footer */}
-                <div className="px-5 pb-5 flex gap-2">
-                  <a
-                    href={project.demo}
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-accent-500 text-white text-xs font-semibold hover:shadow-glow hover:scale-105 transition-all duration-200"
-                  >
-                    <ExternalLink size={12} /> Live Demo
-                  </a>
-                  <a
-                    href={project.github}
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border border-white/10 text-slate-400 text-xs font-semibold hover:border-brand-500/40 hover:text-white transition-all duration-200"
-                  >
-                    <Github size={12} /> GitHub
-                  </a>
+                {/* Body */}
+                <div className="p-6">
+                  <p className="text-slate-400 text-sm leading-relaxed mb-4">
+                    {project.description}
+                  </p>
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-1.5 mb-5">
+                    {project.tags.map(tag => (
+                      <span key={tag} className="tech-tag">{tag}</span>
+                    ))}
+                  </div>
+
+                  {/* Features */}
+                  <div className="mb-5">
+                    <p className="text-xs font-semibold tracking-widest uppercase text-slate-500 mb-3">Key Features</p>
+                    <div className="grid grid-cols-2 gap-y-1.5 gap-x-3">
+                      {project.features.map(f => (
+                        <div key={f} className="flex items-start gap-1.5 text-xs text-slate-400">
+                          <CheckCircle2 size={11} className={`${project.accentColor} mt-0.5 flex-shrink-0`} />
+                          {f}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="flex gap-2 pt-4 border-t border-white/5">
+                    {project.demo && (
+                      <GradientButton href={project.demo} size="sm" target="_blank" rel="noopener noreferrer">
+                        <ExternalLink size={13} /> Live Preview
+                      </GradientButton>
+                    )}
+                    <GradientButton
+                      href={project.github}
+                      variant="outline"
+                      size="sm"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Github size={13} /> GitHub
+                    </GradientButton>
+                    {!project.demo && (
+                      <span className="flex items-center gap-1.5 px-3 py-2 text-xs text-slate-500 glass rounded-xl">
+                        <Code2 size={12} /> Service
+                      </span>
+                    )}
+                  </div>
                 </div>
               </motion.div>
             ))}
           </AnimatePresence>
         </div>
-
-        {/* View more */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-center mt-10"
-        >
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-3 rounded-xl border border-white/10 text-slate-400 hover:text-white hover:border-brand-500/40 font-semibold text-sm transition-all duration-200"
-          >
-            <Github size={16} /> View All Projects on GitHub
-          </a>
-        </motion.div>
       </div>
     </section>
   )
